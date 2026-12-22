@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniManage | Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">U</div>
+            <div>
+                <h2>UniManage</h2>
+                <span>ADMINISTRATION</span>
+            </div>
+        </div>
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+            <button class="nav-link" data-page="students"><span>♙</span> Students</button>
+            <button class="nav-link" data-page="add-student"><span>＋</span> Add Student</button>
+            <button class="nav-link" data-page="reports"><span>▤</span> Student Reports</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-heading">Dashboard</h2>
+                <p>University Student Management Portal</p>
+            </div>
+            <div class="topbar-right">
+                <span class="status-indicator">● System Online</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <div class="page-container">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span>UNIVERSITY ADMINISTRATION</span>
+                        <h1>Welcome to UniManage</h1>
+                        <p>Manage student information, academic records and reports from one place.</p>
+                    </div>
+                    <button class="primary-btn" data-go="add-student">＋ Add New Student</button>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Student statistics at a glance</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">♙</div>
+                        <span>Total Students</span>
+                        <h2 id="totalStudents">0</h2>
+                        <small>Registered students</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">✓</div>
+                        <span>Departments</span>
+                        <h2 id="totalDepartments">0</h2>
+                        <small>Academic departments</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▤</div>
+                        <span>Active Semesters</span>
+                        <h2 id="activeSemesters">0</h2>
+                        <small>Semesters represented</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">＋</div>
+                        <span>Recent Registrations</span>
+                        <h2 id="recentRegistrations">0</h2>
+                        <small>Latest student entries</small>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Recently Registered Students</h2>
+                            <p>Latest student records in the system</p>
+                        </div>
+                        <button class="secondary-btn" data-go="students">View All Students →</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentStudents">
+                                <tr><td colspan="4">Loading student records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS -->
+            <section class="page" id="students">
+                <div class="section-heading">
+                    <div>
+                        <h1>Student Directory</h1>
+                        <p>View and manage all registered students.</p>
+                    </div>
+                    <button class="primary-btn" data-go="add-student">＋ Add Student</button>
+                </div>
+
+                <div class="content-card">
+                    <div class="filter-bar">
+                        <input type="search" id="studentSearch" placeholder="Search by name or email...">
+                        <select id="departmentFilter">
+                            <option value="">All Departments</option>
+                        </select>
+                        <select id="semesterFilter">
+                            <option value="">All Semesters</option>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Phone</th>
+                                    <th>Department</th>
+                                    <th>Course</th>
+                                    <th>Semester</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentTable">
+                                <tr><td colspan="6">Loading student records...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="table-note" id="studentCount">Loading records...</p>
+                </div>
+            </section>
+
+            <!-- ADD STUDENT -->
+            <section class="page" id="add-student">
+                <div class="section-heading">
+                    <div>
+                        <h1>Student Registration</h1>
+                        <p>Enter personal and academic details to register a student.</p>
+                    </div>
+                </div>
+
+                <div class="content-card form-card">
+                    <form id="studentForm">
+                        <div class="form-section-title">
+                            <div class="form-section-icon">♙</div>
+                            <div>
+                                <h2>Personal Information</h2>
+                                <p>Basic details of the student</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" required placeholder="Enter student's full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required placeholder="student@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="03XXXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-section-title">
+                            <div class="form-section-icon">▤</div>
+                            <div>
+                                <h2>Academic Information</h2>
+                                <p>Department and enrollment details</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <select id="department" required>
+                                    <option value="">Select department</option>
+                                    <option value="Computing">Computing</option>
+                                    <option value="Software Engineering">Software Engineering</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Business Administration">Business Administration</option>
+                                    <option value="Electrical Engineering">Electrical Engineering</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="course">Degree Program / Course *</label>
+                                <input type="text" id="course" required placeholder="e.g. BS Software Engineering">
+                            </div>
+                            <div class="form-group">
+                                <label for="semester">Current Semester *</label>
+                                <select id="semester" required>
+                                    <option value="">Select semester</option>
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option>
+                                    <option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option>
+                                    <option value="6">Semester 6</option>
+                                    <option value="7">Semester 7</option>
+                                    <option value="8">Semester 8</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p id="message" class="form-message"></p>
+
+                        <div class="form-actions">
+                            <button type="reset" class="secondary-btn">Clear Form</button>
+                            <button type="submit" class="primary-btn">Register Student →</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- EDIT STUDENT -->
+            <section class="page" id="edit-student">
+                <div class="section-heading">
+                    <div>
+                        <h1>Edit Student Information</h1>
+                        <p>Update the student's personal and academic details.</p>
+                    </div>
+                    <button type="button" class="secondary-btn" id="cancelEdit">← Back to Students</button>
+                </div>
+
+                <div class="content-card form-card">
+                    <form id="editStudentForm">
+                        <div class="form-section-title">
+                            <div class="form-section-icon">♙</div>
+                            <div>
+                                <h2>Personal Information</h2>
+                                <p>Update student contact information</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="editName">Full Name *</label>
+                                <input type="text" id="editName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editEmail">Email Address *</label>
+                                <input type="email" id="editEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editPhone">Phone Number *</label>
+                                <input type="tel" id="editPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editGender">Gender *</label>
+                                <select id="editGender" required>
+                                    <option value="Female">Female</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Other">Other</option>
+                                    <option value="Not specified">Not specified</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-divider"></div>
+
+                        <div class="form-section-title">
+                            <div class="form-section-icon">▤</div>
+                            <div>
+                                <h2>Academic Information</h2>
+                                <p>Update department and enrollment details</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="editDepartment">Department *</label>
+                                <select id="editDepartment" required>
+                                    <option value="Computing">Computing</option>
+                                    <option value="Software Engineering">Software Engineering</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Business Administration">Business Administration</option>
+                                    <option value="Electrical Engineering">Electrical Engineering</option>
+                                    <option value="Other">Other</option>
+                                    <option value="General">General</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="editCourse">Degree Program / Course *</label>
+                                <input type="text" id="editCourse" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editSemester">Current Semester *</label>
+                                <select id="editSemester" required>
+                                    <option value="1">Semester 1</option>
+                                    <option value="2">Semester 2</option>
+                                    <option value="3">Semester 3</option>
+                                    <option value="4">Semester 4</option>
+                                    <option value="5">Semester 5</option>
+                                    <option value="6">Semester 6</option>
+                                    <option value="7">Semester 7</option>
+                                    <option value="8">Semester 8</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p id="editMessage" class="form-message"></p>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-btn" id="cancelEditBottom">Cancel</button>
+                            <button type="submit" class="primary-btn">Save Changes →</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="page" id="reports">
+                <div class="section-heading">
+                    <div>
+                        <h1>Student Reports & Analytics</h1>
+                        <p>Analyze student enrollment and academic distribution.</p>
+                    </div>
+                    <button class="secondary-btn" id="refreshReports">↻ Refresh Reports</button>
+                </div>
+
+                <div class="stats-grid report-stats">
+                    <div class="stat-card">
+                        <span>Total Enrolled Students</span>
+                        <h2 id="reportTotal">0</h2>
+                        <small>All registered records</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Departments Represented</span>
+                        <h2 id="reportDepartments">0</h2>
+                        <small>Unique departments</small>
+                    </div>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="content-card chart-card">
+                        <h2>Students by Department</h2>
+                        <p>Enrollment distribution across departments</p>
+                        <canvas id="departmentChart"></canvas>
+                    </div>
+                    <div class="content-card chart-card">
+                        <h2>Students by Semester</h2>
+                        <p>Academic semester distribution</p>
+                        <canvas id="semesterChart"></canvas>
+                    </div>
+                    <div class="content-card chart-card">
+                        <h2>Gender Distribution</h2>
+                        <p>Student registration by gender</p>
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

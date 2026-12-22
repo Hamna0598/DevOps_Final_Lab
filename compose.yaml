@@ -1,0 +1,53 @@
+
+services:
+
+  database:
+    build: ./database
+    container_name: student_database
+    environment:
+      POSTGRES_DB: studentdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - student_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d studentdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: student_backend
+    environment:
+      DB_HOST: database
+      DB_NAME: studentdb
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_PORT: 5432
+    ports:
+      - "5000:5000"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - student_network
+
+  frontend:
+    build: ./frontend
+    container_name: student_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - student_network
+
+volumes:
+  postgres_data:
+
+networks:
+  student_network:
+    driver: bridge
